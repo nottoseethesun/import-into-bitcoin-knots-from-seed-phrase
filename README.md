@@ -1,5 +1,9 @@
 # Importing a BIP-39 Seed Phrase into Bitcoin Knots (BLAKE2b)
 
+![Manwë at the Fall of Númenor (from the book by JRR Tolkien, "The Silmarillion", chapter "Akallabêth"). Manwë, King of the Valar, is so free of evil that he can't understand it. For thousands of years he has held the Númenóreans to the Ban, which forbids them to sail west. When Ar-Pharazôn's fleet lands on Aman anyway, Manwë doesn't strike them himself. From his mountain, Taniquetil, he calls on Ilúvatar, and the Valar give up their rule of the world. Eru then sinks Númenor and makes the world round.](./assets/Manwe-at-the-Fall-of-Numenor.jpg)
+
+_Manwë at the Fall of Númenor (from the book by JRR Tolkien, "The Silmarillion", chapter "Akallabêth"). Manwë, King of the Valar, is so free of evil that he can't understand it. For thousands of years he has held the Númenóreans to the Ban, which forbids them to sail west. When Ar-Pharazôn's fleet lands on Aman anyway, Manwë doesn't strike them himself. From his mountain, Taniquetil, he calls on Ilúvatar, and the Valar give up their rule of the world. Eru then sinks Númenor and makes the world round._
+
 ## Overview
 
 Bitcoin Knots does not directly support seed phrases: it cannot generate a BIP-39 seed phrase (the 12 or 24 words that many other wallets use as a backup), and it cannot restore a wallet from one. It can, however, import *descriptors*, which describe a wallet's keys and the addresses made from them.
@@ -13,11 +17,10 @@ Below is a complete, offline-first workflow for generating a fresh 24-word BIP-3
 ## Table of Contents
 
 - [Disclaimer](#disclaimer)
-- [How This Workflow Works: Choose Your Import Method First](#how-this-workflow-works-choose-your-import-method-first)
 - [1. Prerequisites & System Dependencies (Complete While Online)](#1-prerequisites--system-dependencies-complete-while-online)
   - [1.1 Install `python3-venv` (Ubuntu / Pop!_OS)](#11-install-python3-venv-ubuntu--pop_os)
   - [1.2 Install Bitcoin Knots](#12-install-bitcoin-knots)
-  - [1.3 Prepare Bitcoin Knots (BLAKE2b) According to Your Chosen Method](#13-prepare-bitcoin-knots-blake2b-according-to-your-chosen-method)
+  - [1.3 Choose Your Import Method (Option A or B)](#13-choose-your-import-method-option-a-or-b)
   - [1.4 Create the Python Project & Install `bip-utils`](#14-create-the-python-project--install-bip-utils)
   - [1.5 Run a 1-Second Sanity Check (Dummy Test Vector)](#15-run-a-1-second-sanity-check-dummy-test-vector)
   - [1.6 Create a Blank Descriptor Wallet in Bitcoin Knots](#16-create-a-blank-descriptor-wallet-in-bitcoin-knots)
@@ -39,19 +42,6 @@ You alone are responsible for keeping your seed phrase secret and safe, and for 
 
 ---
 
-## How This Workflow Works: Choose Your Import Method First
-
-Before starting, decide how `import_from_seed.py` will talk to your Bitcoin Knots node in Step 3:
-
-| Method | Best For | How It Works |
-| :--- | :--- | :--- |
-| **Option A: Automated RPC Import** *(Default)* | Users running `bitcoind` or Bitcoin Knots GUI with `server=1` enabled in `bitcoin.conf` | `import_from_seed.py` computes the BIP-380 `xprv` checksums locally and imports both descriptors via `bitcoin-cli` automatically. |
-| **Option B: Manual GUI Console (`--print-only`)** | Users running the Bitcoin Knots GUI **without** `server=1` / `bitcoin-cli` configured | `import_from_seed.py` computes the BIP-380 `xprv` checksums locally and prints one ready-to-paste `importdescriptors` command for **Window -> Console**. |
-
-*(Note: `import_from_seed.py` computes exact BIP-380 private-key checksums natively in Python rather than calling `getdescriptorinfo`, because Bitcoin Core/Knots strips `xprv` to `xpub` during `getdescriptorinfo`.)*
-
----
-
 ## 1. Prerequisites & System Dependencies (Complete While Online)
 
 Complete all setup steps below **before** disconnecting from the internet or generating any seed phrase.
@@ -63,22 +53,32 @@ Ensure `python3-venv` is installed so you can create an isolated Python virtual 
 sudo apt update && sudo apt install -y python3-venv
 ```
 
+### 1.2 Install Bitcoin Knots
 > **CRITICAL WARNING:** Do **NOT** run `sudo apt install bitcoind`. That installs standard **Bitcoin Core** from Ubuntu's repositories and can conflict with or overwrite your **Bitcoin BLAKE2b** software. Use only the `bitcoin-qt` and `bitcoin-cli` binaries that came with your Bitcoin BLAKE2b release.
 
-### 1.2 Install Bitcoin Knots
-Bitcoin Knots may be installed, with variation depending on your choice of either Option A or Option B below in [Section 1.3](#13-prepare-bitcoin-knots-blake2b-according-to-your-chosen-method), from <https://github.com/bitcoinknots/bitcoin>, and it is suggested to perform a Social Verification of that resource by doing a smoke-check for any problems that may be announced here: <https://x.com/BitcoinKnots>.
+Bitcoin Knots may be installed, with variation depending on your choice of either Option A or Option B below in [Section 1.3](#13-choose-your-import-method-option-a-or-b), from <https://github.com/bitcoinknots/bitcoin>, and it is suggested to perform a Social Verification of that resource by doing a smoke-check for any problems that may be announced here: <https://x.com/BitcoinKnots>.
 
-### 1.3 Prepare Bitcoin Knots (BLAKE2b) According to Your Chosen Method
-* **If using Option A (Automated RPC):**
-  1. Confirm your BLAKE2b `bitcoin-cli` binary works:
-     ```bash
-     which bitcoin-cli
-     bitcoin-cli --version
-     ```
-     *(If your binaries are in a custom folder not on `$PATH`, note the full path—e.g., `/opt/bitcoin-blake2b/bin/bitcoin-cli`).*
-  2. Ensure `server=1` is present in your BLAKE2b `bitcoin.conf` file (and restart the GUI if you just added it).
-* **If using Option B (GUI Console `--print-only`):**
-  * No `bitcoin.conf` edits or `bitcoin-cli` path configuration needed—skip straight to Step 1.4.
+### 1.3 Choose Your Import Method (Option A or B)
+Now that Bitcoin Knots is installed, decide how `import_from_seed.py` will talk to your Bitcoin Knots node in Step 3:
+
+| Method | Best For | How It Works |
+| :--- | :--- | :--- |
+| **Option A: Automated RPC Import** *(Default)* | Users running `bitcoind` or Bitcoin Knots GUI with `server=1` enabled in `bitcoin.conf` | `import_from_seed.py` computes the BIP-380 `xprv` checksums locally and imports both descriptors via `bitcoin-cli` automatically. |
+| **Option B: Manual GUI Console (`--print-only`)** | Users running the Bitcoin Knots GUI **without** `server=1` / `bitcoin-cli` configured | `import_from_seed.py` computes the BIP-380 `xprv` checksums locally and prints one ready-to-paste `importdescriptors` command for **Window -> Console**. |
+
+*(Note: `import_from_seed.py` computes exact BIP-380 private-key checksums natively in Python rather than calling `getdescriptorinfo`, because Bitcoin Core/Knots strips `xprv` to `xpub` during `getdescriptorinfo`.)*
+
+Run these checks to see which option your installation supports:
+
+1. Confirm your BLAKE2b `bitcoin-cli` binary works:
+   ```bash
+   which bitcoin-cli
+   bitcoin-cli --version
+   ```
+   *(If your binaries are in a custom folder not on `$PATH`, note the full path—e.g., `/opt/bitcoin-blake2b/bin/bitcoin-cli`).*
+   * **If it works,** you can use **Option A**: go on to check 2.
+   * **If it doesn't,** use **Option B**, which needs no `bitcoin.conf` edits or `bitcoin-cli` path configuration—skip straight to Step 1.4.
+2. **Option A only:** Ensure `server=1` is present in your BLAKE2b `bitcoin.conf` file (and restart the GUI if you just added it). If you'd rather not enable `server=1`, use **Option B** instead.
 
 ### 1.4 Create the Python Project & Install `bip-utils`
 Create your project directory in `~/code`, initialize a virtual environment, and install `bip-utils` (the **only** third-party Python dependency required):
@@ -205,8 +205,8 @@ cd ~/code/import-into-bitcoin-knots-from-seed-phrase
 
 ## 5. End-to-End Checklist
 
-- [ ] 1. Chose Option A (RPC) or Option B (GUI Console `--print-only`)
-- [ ] 2. Installed `python3-venv` (did NOT install Ubuntu's `bitcoind` package)
+- [ ] 1. Installed `python3-venv` (did NOT install Ubuntu's `bitcoind` package)
+- [ ] 2. Chose Option A (RPC) or Option B (GUI Console `--print-only`)
 - [ ] 3. Created `~/code/import-into-bitcoin-knots-from-seed-phrase/.venv` and installed `bip-utils`
 - [ ] 4. Ran dummy test vector and confirmed `Master fingerprint: 73c5da0a`
 - [ ] 5. Created blank descriptor wallet (`xbt_blake2b_from_seed_phrase`) in Bitcoin Knots
@@ -215,6 +215,7 @@ cd ~/code/import-into-bitcoin-knots-from-seed-phrase
 - [ ] 8. Imported both `/0/*` (receiving) and `/1/*` (change) `xprv` descriptors into Bitcoin Knots
 - [ ] 9. Confirmed `getnewaddress "" "bech32"` matches Sparrow's first address
 - [ ] 10. Encrypted wallet via **Settings -> Encrypt Wallet**, cleared terminal (`reset`), and reconnected
+- [ ] 11. First test the new wallet with a very small amount and make sure you can send from it and receive to it.
 
 ---
 
