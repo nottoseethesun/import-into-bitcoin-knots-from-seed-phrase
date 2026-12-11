@@ -16,10 +16,11 @@ Below is a complete, offline-first workflow for generating a fresh 24-word BIP-3
 - [How This Workflow Works: Choose Your Import Method First](#how-this-workflow-works-choose-your-import-method-first)
 - [1. Prerequisites & System Dependencies (Complete While Online)](#1-prerequisites--system-dependencies-complete-while-online)
   - [1.1 Install `python3-venv` (Ubuntu / Pop!_OS)](#11-install-python3-venv-ubuntu--pop_os)
-  - [1.2 Prepare Bitcoin Knots (BLAKE2b) According to Your Chosen Method](#12-prepare-bitcoin-knots-blake2b-according-to-your-chosen-method)
-  - [1.3 Create the Python Project & Install `bip-utils`](#13-create-the-python-project--install-bip-utils)
-  - [1.4 Run a 1-Second Sanity Check (Dummy Test Vector)](#14-run-a-1-second-sanity-check-dummy-test-vector)
-  - [1.5 Create a Blank Descriptor Wallet in Bitcoin Knots](#15-create-a-blank-descriptor-wallet-in-bitcoin-knots)
+  - [1.2 Install Bitcoin Knots](#12-install-bitcoin-knots)
+  - [1.3 Prepare Bitcoin Knots (BLAKE2b) According to Your Chosen Method](#13-prepare-bitcoin-knots-blake2b-according-to-your-chosen-method)
+  - [1.4 Create the Python Project & Install `bip-utils`](#14-create-the-python-project--install-bip-utils)
+  - [1.5 Run a 1-Second Sanity Check (Dummy Test Vector)](#15-run-a-1-second-sanity-check-dummy-test-vector)
+  - [1.6 Create a Blank Descriptor Wallet in Bitcoin Knots](#16-create-a-blank-descriptor-wallet-in-bitcoin-knots)
 - [2. Generate Your 24-Word Seed Phrase Offline in Sparrow](#2-generate-your-24-word-seed-phrase-offline-in-sparrow)
 - [3. Import the Seed Phrase into Bitcoin Knots](#3-import-the-seed-phrase-into-bitcoin-knots)
   - [Option A: Automated Import via `bitcoin-cli`](#option-a-automated-import-via-bitcoin-cli)
@@ -64,7 +65,10 @@ sudo apt update && sudo apt install -y python3-venv
 
 > **CRITICAL WARNING:** Do **NOT** run `sudo apt install bitcoind`. That installs standard **Bitcoin Core** from Ubuntu's repositories and can conflict with or overwrite your **Bitcoin BLAKE2b** software. Use only the `bitcoin-qt` and `bitcoin-cli` binaries that came with your Bitcoin BLAKE2b release.
 
-### 1.2 Prepare Bitcoin Knots (BLAKE2b) According to Your Chosen Method
+### 1.2 Install Bitcoin Knots
+Bitcoin Knots may be installed, with variation depending on your choice of either Option A or Option B below in [Section 1.3](#13-prepare-bitcoin-knots-blake2b-according-to-your-chosen-method), from <https://github.com/bitcoinknots/bitcoin>, and it is suggested to perform a Social Verification of that resource by doing a smoke-check for any problems that may be announced here: <https://x.com/BitcoinKnots>.
+
+### 1.3 Prepare Bitcoin Knots (BLAKE2b) According to Your Chosen Method
 * **If using Option A (Automated RPC):**
   1. Confirm your BLAKE2b `bitcoin-cli` binary works:
      ```bash
@@ -74,9 +78,9 @@ sudo apt update && sudo apt install -y python3-venv
      *(If your binaries are in a custom folder not on `$PATH`, note the full path—e.g., `/opt/bitcoin-blake2b/bin/bitcoin-cli`).*
   2. Ensure `server=1` is present in your BLAKE2b `bitcoin.conf` file (and restart the GUI if you just added it).
 * **If using Option B (GUI Console `--print-only`):**
-  * No `bitcoin.conf` edits or `bitcoin-cli` path configuration needed—skip straight to Step 1.3.
+  * No `bitcoin.conf` edits or `bitcoin-cli` path configuration needed—skip straight to Step 1.4.
 
-### 1.3 Create the Python Project & Install `bip-utils`
+### 1.4 Create the Python Project & Install `bip-utils`
 Create your project directory in `~/code`, initialize a virtual environment, and install `bip-utils` (the **only** third-party Python dependency required):
 
 ```bash
@@ -93,7 +97,7 @@ Place `import_from_seed.py` inside `~/code/import-into-bitcoin-knots-from-seed-p
 chmod +x import_from_seed.py
 ```
 
-### 1.4 Run a 1-Second Sanity Check (Dummy Test Vector)
+### 1.5 Run a 1-Second Sanity Check (Dummy Test Vector)
 Verify that `bip-utils` imports cleanly and computes the exact standard BIP-32 master fingerprint (`73c5da0a`) and BIP-380 `xprv` checksums on the public dummy seed phrase (`abandon ... about`):
 
 ```bash
@@ -103,7 +107,7 @@ printf "abandon abandon abandon abandon abandon abandon abandon abandon abandon 
 
 Confirm the output includes **`Master fingerprint: 73c5da0a`** and a ready-to-paste `importdescriptors '...'` command with `#checksum` endings attached to both `xprv` strings.
 
-### 1.5 Create a Blank Descriptor Wallet in Bitcoin Knots
+### 1.6 Create a Blank Descriptor Wallet in Bitcoin Knots
 > **IMPORTANT:** Always pass `blank=true` (`false true "" false true`) so Bitcoin Knots does not generate random non-seed keys inside your wallet.
 
 In the **Bitcoin Knots GUI Console** (**Window -> Console**), run:
@@ -127,8 +131,8 @@ createwallet "xbt_blake2b_from_seed_phrase" false true "" false true
    * Select **24 Words** and click **Generate New**.
    * **Write all 24 words down on paper** in exact numbered order (1–24). **Never photograph, screenshot, or paste them into a file.**
    * Click **Confirm Backup**, re-enter the words from your paper to verify the checksum, and click **Create Keystore -> Import Keystore -> Apply**.
-5. **Note your first receiving address:**
-   * Click **Addresses** in the left sidebar and write down the **first receiving address** (`bc1q...`) so you can verify an exact match in Bitcoin Knots later.
+5. **Save your first receiving addresses:**
+   * Click **Addresses** in the left sidebar and save the **first receiving address** (`bc1q...`), plus the **next five** (recommended), so you can verify an exact match in Bitcoin Knots later.
 6. **Delete the temporary wallet:**
    * Go to **File -> Delete Wallet** in Sparrow to wipe `temp`, then close Sparrow.
 
@@ -184,7 +188,14 @@ cd ~/code/import-into-bitcoin-knots-from-seed-phrase
 2. **Encrypt Your Wallet:**
    In the Bitcoin Knots top menu, click **Settings -> Encrypt Wallet** and enter a strong passphrase. *(Bitcoin Knots will automatically close after encrypting; reopen it and confirm `xbt_blake2b_from_seed_phrase` loads cleanly).*
 
-3. **Wipe Terminal Scrollback & Reconnect:**
+3. **Shred Any Files Holding Private Keys:**
+   If you saved any private key or private-key-derived information to disk (for example under Option B, when preparing the `importdescriptors` command for the Bitcoin Knots console), shred each such file before you reconnect to the internet, replacing the example path with that file's path:
+   ```bash
+   shred -n 5 -u /path/to/saved-file.txt
+   ```
+   `shred` overwrites the file with random data five times (`-n 5`; the default is three), and `-u` then deletes it. *(On SSDs and some file systems, `shred` cannot guarantee that every copy of the data is gone; see `man shred`.)*
+
+4. **Wipe Terminal Scrollback & Reconnect:**
    ```bash
    reset
    ```
