@@ -193,7 +193,7 @@ cd ~/code/import-into-bitcoin-knots-from-seed-phrase
    ```bash
    shred -n 5 -u /path/to/saved-file.txt
    ```
-   `shred` overwrites the file with random data five times (`-n 5`; the default is three), and `-u` then deletes it. *(On SSDs and some file systems, `shred` cannot guarantee that every copy of the data is gone; see `man shred`.)*
+   `shred` overwrites the file five times (`-n 5`; the default is three), and `-u` then deletes it. *(On SSDs and some file systems, `shred` cannot guarantee that every copy of the data is gone; see `man shred`.)*
 
 4. **Wipe Terminal Scrollback & Reconnect:**
    ```bash
