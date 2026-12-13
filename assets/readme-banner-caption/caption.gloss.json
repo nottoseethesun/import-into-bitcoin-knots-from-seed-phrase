@@ -1,0 +1,36 @@
+{
+  "about": "The Quenya sentences of the caption of this repo's README banner, in order. 'literal' reads each one back into English word by word; 'english' is the part of the English caption it renders. The README's Quenya is the 'quenya' values joined by one space, and its English the 'english' values joined the same way. What stands in round brackets is a name kept as it is written elsewhere, which the reading leaves out.",
+  "language": "neo-Quenya",
+  "sentences": [
+    {
+      "quenya": "Manwë i atalantessë Númenórëo, i nyarnassë \"Atalantë\" (Akallabêth) mi Tolkieno parma \"Silmarillion\".",
+      "literal": "Manwë at the downfall of Númenor, in the tale \"The Downfallen\" (Akallabêth) in Tolkien's book \"Silmarillion\".",
+      "english": "Manwë at the Fall of Númenor (from the book by JRR Tolkien, \"The Silmarillion\", chapter \"Akallabêth\")."
+    },
+    {
+      "quenya": "Manwë, aran Valaron, ná lehta ulcullo, ar epetai lá polë hanya ulco.",
+      "literal": "Manwë, king of the Valar, is free from evil, and consequently cannot understand evil.",
+      "english": "Manwë, King of the Valar, is so free of evil that he can't understand it."
+    },
+    {
+      "quenya": "Ter rimbë yéni tíras i Axan, ya váquetë i Núnatanin ciryasta númenna.",
+      "literal": "Through many long years he guards the Commandment, which forbids the Western Men to sail westward.",
+      "english": "For thousands of years he has held the Númenóreans to the Ban, which forbids them to sail west."
+    },
+    {
+      "quenya": "Ananta Tar-Calion (Ar-Pharazôn) ar ciryaryar tulir Amanna, ar Manwë lá nahta te máryanen.",
+      "literal": "And yet Tar-Calion (Ar-Pharazôn) and his ships come to Aman, and Manwë does not slay them with his hand.",
+      "english": "When Ar-Pharazôn's fleet lands on Aman anyway, Manwë doesn't strike them himself."
+    },
+    {
+      "quenya": "I orontello Taniquetil yalis Ilúvatar, ar i Valar hehtar túrenta Ardo.",
+      "literal": "From the mountain Taniquetil he calls Ilúvatar, and the Valar put aside their mastery of the World.",
+      "english": "From his mountain, Taniquetil, he calls on Ilúvatar, and the Valar give up their rule of the world."
+    },
+    {
+      "quenya": "Tá Eru núta Númenórë nu ëar, ar carë Arda corna.",
+      "literal": "Then Eru lowers Númenor under the sea, and makes the World round.",
+      "english": "Eru then sinks Númenor and makes the world round."
+    }
+  ]
+}

@@ -1,0 +1,490 @@
+{
+  "about": "Every word of the Quenya sentences in caption.gloss.json, outside their round brackets, in the order of its first use. 'entry' is the word's dictionary form in Eldamo 0.8.14, the lexicon of J. R. R. Tolkien's languages, after the code of its stage: q Quenya, mq Middle Quenya, the same language in its form of the 1930s and 1940s; it is empty for a name Eldamo's Quenya has not. 'mark' is Eldamo's mark for how far the word is attested, empty for a word in Tolkien's writing: # derived by a rule of grammar or found only in a compound. 'shows' is the ending or the form the word carries in the text, and what it says. 'source' is one source in Eldamo's notation: an abbreviation and a page, or, for The Etymologies, the root the word stands under.",
+  "words": [
+    {
+      "form": "Manwë",
+      "entry": "q.Manwë",
+      "meaning": "the king of the Valar: Blessed Being",
+      "mark": "",
+      "shows": "",
+      "source": "Let/283.0109"
+    },
+    {
+      "form": "i",
+      "entry": "q.i¹",
+      "meaning": "the",
+      "mark": "",
+      "shows": "",
+      "source": "CPT/1296.3704"
+    },
+    {
+      "form": "atalantessë",
+      "entry": "q.atalantë",
+      "meaning": "a collapse, a downfall",
+      "mark": "",
+      "shows": "the locative, in -ssë: at",
+      "source": "MC/223.2602",
+      "note": "Stands for the Fall."
+    },
+    {
+      "form": "Númenórëo",
+      "entry": "q.Númenórë",
+      "meaning": "Númenor: the West-land",
+      "mark": "",
+      "shows": "the genitive, in -o: of",
+      "source": "Let/151.0111"
+    },
+    {
+      "form": "nyarnassë",
+      "entry": "q.nyarna",
+      "meaning": "a tale",
+      "mark": "#",
+      "shows": "the locative, in -ssë: in",
+      "source": "Minor-Doc/1955-CT.0104",
+      "note": "Stands for the chapter."
+    },
+    {
+      "form": "Atalantë",
+      "entry": "q.Atalantë",
+      "meaning": "the Downfallen: Númenor after its fall",
+      "mark": "",
+      "shows": "",
+      "source": "Let/347.3412",
+      "note": "The Silmarillion gives it as the Quenya of Akallabêth, the tale's title in the tongue of Númenor, which follows it in brackets."
+    },
+    {
+      "form": "mi",
+      "entry": "q.mi",
+      "meaning": "in",
+      "mark": "",
+      "shows": "",
+      "source": "LotR/0377.3101"
+    },
+    {
+      "form": "Tolkieno",
+      "entry": "",
+      "meaning": "the author's name",
+      "mark": "",
+      "shows": "the genitive, in -o: of Tolkien",
+      "source": "",
+      "note": "His initials are left out."
+    },
+    {
+      "form": "parma",
+      "entry": "q.parma",
+      "meaning": "a book",
+      "mark": "",
+      "shows": "",
+      "source": "LotR/1122.4513"
+    },
+    {
+      "form": "Silmarillion",
+      "entry": "q.Quenta Silmarillion",
+      "meaning": "the History of the Silmarils: its second word, of the Silmarils",
+      "mark": "",
+      "shows": "the genitive plural",
+      "source": "PMI/Quenta Silmarillion.001",
+      "note": "The book's title is this Quenya word. The name is two words in the lexicon's one entry."
+    },
+    {
+      "form": "aran",
+      "entry": "q.aran",
+      "meaning": "a king",
+      "mark": "",
+      "shows": "",
+      "source": "LotR/0864.4201"
+    },
+    {
+      "form": "Valaron",
+      "entry": "q.Vala",
+      "meaning": "a Vala, one of the Powers",
+      "mark": "",
+      "shows": "the genitive plural: of the Valar",
+      "source": "Let/146.2404"
+    },
+    {
+      "form": "ná",
+      "entry": "q.ná-",
+      "meaning": "to be",
+      "mark": "",
+      "shows": "is",
+      "source": "LotR/0377.4203"
+    },
+    {
+      "form": "lehta",
+      "entry": "q.lehta",
+      "meaning": "free, released",
+      "mark": "",
+      "shows": "",
+      "source": "VT39/17.0306",
+      "note": "With the ablative, free from, as Tolkien's verb of it takes one in 'ámë etelehta ulcullo', deliver us from evil."
+    },
+    {
+      "form": "ulcullo",
+      "entry": "q.ulco",
+      "meaning": "evil",
+      "mark": "",
+      "shows": "the ablative, in -llo: from",
+      "source": "VT43/23.4301",
+      "note": "The form is Tolkien's own."
+    },
+    {
+      "form": "ar",
+      "entry": "q.ar",
+      "meaning": "and",
+      "mark": "",
+      "shows": "",
+      "source": "CPT/1296.3606"
+    },
+    {
+      "form": "epetai",
+      "entry": "q.epetai",
+      "meaning": "consequently",
+      "mark": "",
+      "shows": "",
+      "source": "VT49/08.0701",
+      "note": "With lá polë, cannot, it stands for 'so … that'."
+    },
+    {
+      "form": "lá",
+      "entry": "q.lá¹",
+      "meaning": "not",
+      "mark": "",
+      "shows": "",
+      "source": "PE22/153.1903"
+    },
+    {
+      "form": "polë",
+      "entry": "q.pol-",
+      "meaning": "can, to be able to",
+      "mark": "",
+      "shows": "the aorist",
+      "source": "PE17/155.3304"
+    },
+    {
+      "form": "hanya",
+      "entry": "mq.hanya-",
+      "meaning": "to understand",
+      "mark": "",
+      "shows": "the infinitive, after polë",
+      "source": "Ety/KHAN.005"
+    },
+    {
+      "form": "ulco",
+      "entry": "q.ulco",
+      "meaning": "evil",
+      "mark": "",
+      "shows": "",
+      "source": "VT43/23.4301",
+      "note": "The noun is said again in place of 'it'."
+    },
+    {
+      "form": "Ter",
+      "entry": "q.ter",
+      "meaning": "through",
+      "mark": "",
+      "shows": "",
+      "source": "UT/317.0109"
+    },
+    {
+      "form": "rimbë",
+      "entry": "mq.rimba",
+      "meaning": "numerous, frequent",
+      "mark": "",
+      "shows": "the plural",
+      "source": "Ety/RIM.004",
+      "note": "With yéni, many long years, it stands for 'thousands of years': Eldamo's word for a thousand is adapted from an early form."
+    },
+    {
+      "form": "yéni",
+      "entry": "q.yén",
+      "meaning": "an Elvish long year, of 144 years of the sun",
+      "mark": "",
+      "shows": "the plural",
+      "source": "CPT/1296.3201"
+    },
+    {
+      "form": "tíras",
+      "entry": "q.tir-",
+      "meaning": "to watch over, to guard, to heed",
+      "mark": "",
+      "shows": "the present, with its long vowel, and -s: he is guarding",
+      "source": "CPT/1296.3502-2",
+      "note": "With i Axan, he guards the Commandment, it stands for 'he has held the Númenóreans to the Ban'."
+    },
+    {
+      "form": "Axan",
+      "entry": "q.axan",
+      "meaning": "a law, a rule, a commandment",
+      "mark": "",
+      "shows": "",
+      "source": "VT39/26.0705",
+      "note": "Stands for the Ban."
+    },
+    {
+      "form": "ya",
+      "entry": "q.ya",
+      "meaning": "which, that",
+      "mark": "",
+      "shows": "",
+      "source": "CPT/1296.3405"
+    },
+    {
+      "form": "váquetë",
+      "entry": "q.váquet-",
+      "meaning": "to refuse, to forbid: to say no",
+      "mark": "",
+      "shows": "the aorist",
+      "source": "PE22/167.3303",
+      "note": "The one who is forbidden is given the dative, to: Tolkien shows no case with the verb."
+    },
+    {
+      "form": "Núnatanin",
+      "entry": "q.Núnatani",
+      "meaning": "the Western Men: the Dúnedain",
+      "mark": "",
+      "shows": "the dative plural, in -n: to",
+      "source": "PE17/018.3311",
+      "note": "Stands for the Númenóreans."
+    },
+    {
+      "form": "ciryasta",
+      "entry": "mq.kiryasta-",
+      "meaning": "to sail",
+      "mark": "",
+      "shows": "the infinitive, after váquetë",
+      "source": "PE22/121.0109",
+      "note": "Written with c, as Tolkien's later spelling writes k."
+    },
+    {
+      "form": "númenna",
+      "entry": "q.númen",
+      "meaning": "the west",
+      "mark": "",
+      "shows": "the allative, in -nna: westward",
+      "source": "Let/361.1609",
+      "note": "The form is Tolkien's own."
+    },
+    {
+      "form": "Ananta",
+      "entry": "mq.ananta",
+      "meaning": "and yet, but yet",
+      "mark": "",
+      "shows": "",
+      "source": "Ety/NDAN.030",
+      "note": "Stands for 'anyway'; 'when' is left out."
+    },
+    {
+      "form": "Tar",
+      "entry": "q.tar-¹",
+      "meaning": "high: it opens the name of a king of Númenor",
+      "mark": "",
+      "shows": "",
+      "source": "PE22/148.0405-1"
+    },
+    {
+      "form": "Calion",
+      "entry": "q.Calion",
+      "meaning": "Tar-Calion, the name in Quenya of the last king of Númenor",
+      "mark": "",
+      "shows": "",
+      "source": "PMI/Ar-Pharazôn.006",
+      "note": "His name in the tongue of Númenor, Ar-Pharazôn, follows it in brackets."
+    },
+    {
+      "form": "ciryaryar",
+      "entry": "q.cirya¹",
+      "meaning": "a ship",
+      "mark": "",
+      "shows": "with -rya, in the plural: his ships",
+      "source": "Let/427.2015",
+      "note": "Stands for the fleet: Eldamo's word for a fleet is a neologism."
+    },
+    {
+      "form": "tulir",
+      "entry": "q.tul-",
+      "meaning": "to come",
+      "mark": "",
+      "shows": "the aorist, in the plural",
+      "source": "LotR/0967.3504",
+      "note": "With Amanna, come to Aman, it stands for 'lands on'."
+    },
+    {
+      "form": "Amanna",
+      "entry": "q.Aman",
+      "meaning": "the Blessed Realm",
+      "mark": "",
+      "shows": "the allative, in -nna: to",
+      "source": "LBI/Aman.001",
+      "note": "The form is Tolkien's own."
+    },
+    {
+      "form": "nahta",
+      "entry": "q.nahta-¹",
+      "meaning": "to slay; to hurt, to wound",
+      "mark": "",
+      "shows": "the aorist",
+      "source": "PE17/077.2501",
+      "note": "Stands for 'strike', for which Eldamo's words are neologisms."
+    },
+    {
+      "form": "te",
+      "entry": "q.te",
+      "meaning": "them",
+      "mark": "",
+      "shows": "",
+      "source": "Let/448.3606"
+    },
+    {
+      "form": "máryanen",
+      "entry": "q.má",
+      "meaning": "a hand",
+      "mark": "",
+      "shows": "with -rya, and the instrumental, in -nen: with his hand",
+      "source": "LotR/0377.3703",
+      "note": "Stands for 'himself'."
+    },
+    {
+      "form": "orontello",
+      "entry": "q.oron",
+      "meaning": "a mountain",
+      "mark": "",
+      "shows": "the ablative, in -llo, on its stem, oront-: from",
+      "source": "WJ/403.3201-1",
+      "note": "The ending follows a consonant as in Tolkien's Ambarello, from the World. 'His' is left out."
+    },
+    {
+      "form": "Taniquetil",
+      "entry": "q.Taniquetil",
+      "meaning": "the High White Peak, the mountain of Manwë",
+      "mark": "",
+      "shows": "",
+      "source": "LotRI/Taniquetil.001"
+    },
+    {
+      "form": "yalis",
+      "entry": "q.yal-",
+      "meaning": "to summon, to call",
+      "mark": "",
+      "shows": "the aorist, with -s: he calls",
+      "source": "UT/317.0406",
+      "note": "Stands for 'calls on'."
+    },
+    {
+      "form": "Ilúvatar",
+      "entry": "q.Ilúvatar",
+      "meaning": "the Father of All",
+      "mark": "",
+      "shows": "",
+      "source": "Let/155.0201"
+    },
+    {
+      "form": "Valar",
+      "entry": "q.Vala",
+      "meaning": "a Vala, one of the Powers",
+      "mark": "",
+      "shows": "the plural",
+      "source": "Let/146.2404"
+    },
+    {
+      "form": "hehtar",
+      "entry": "q.hehta-",
+      "meaning": "to put aside, to abandon, to forsake",
+      "mark": "",
+      "shows": "the aorist, in the plural",
+      "source": "WJ/365.0302",
+      "note": "Stands for 'give up'."
+    },
+    {
+      "form": "túrenta",
+      "entry": "q.túrë",
+      "meaning": "might, mastery",
+      "mark": "#",
+      "shows": "with -nta: their mastery",
+      "source": "PE17/115.2414-1",
+      "note": "Stands for 'their rule'."
+    },
+    {
+      "form": "Ardo",
+      "entry": "q.Arda",
+      "meaning": "the World",
+      "mark": "",
+      "shows": "the genitive, in -o: of",
+      "source": "LBI/Arda.001"
+    },
+    {
+      "form": "Tá",
+      "entry": "q.tá",
+      "meaning": "then",
+      "mark": "",
+      "shows": "",
+      "source": "VT49/11.3911"
+    },
+    {
+      "form": "Eru",
+      "entry": "q.Eru",
+      "meaning": "the One",
+      "mark": "",
+      "shows": "",
+      "source": "Let/190.4209"
+    },
+    {
+      "form": "núta",
+      "entry": "q.núta-",
+      "meaning": "to lower, to cause to sink",
+      "mark": "",
+      "shows": "the aorist",
+      "source": "PE22/156.0905",
+      "note": "With nu ëar, lowers under the sea, it stands for 'sinks'."
+    },
+    {
+      "form": "Númenórë",
+      "entry": "q.Númenórë",
+      "meaning": "Númenor: the West-land",
+      "mark": "",
+      "shows": "",
+      "source": "Let/151.0111"
+    },
+    {
+      "form": "nu",
+      "entry": "q.nu",
+      "meaning": "under",
+      "mark": "",
+      "shows": "",
+      "source": "LotR/0377.3301"
+    },
+    {
+      "form": "ëar",
+      "entry": "q.ëar",
+      "meaning": "the sea",
+      "mark": "",
+      "shows": "",
+      "source": "CPT/1298.0204"
+    },
+    {
+      "form": "carë",
+      "entry": "q.car-",
+      "meaning": "to make, to do",
+      "mark": "",
+      "shows": "the aorist",
+      "source": "NM/239.2612"
+    },
+    {
+      "form": "Arda",
+      "entry": "q.Arda",
+      "meaning": "the World",
+      "mark": "",
+      "shows": "",
+      "source": "LBI/Arda.001"
+    },
+    {
+      "form": "corna",
+      "entry": "mq.korna",
+      "meaning": "round, globed",
+      "mark": "",
+      "shows": "",
+      "source": "Ety/KOR.005",
+      "note": "Written with c, as Tolkien's later spelling writes k."
+    }
+  ]
+}
